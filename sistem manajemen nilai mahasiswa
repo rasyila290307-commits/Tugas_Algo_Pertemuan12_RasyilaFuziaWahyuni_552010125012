@@ -1,0 +1,113 @@
+# ==========================================
+# SISTEM MANAJEMEN NILAI MAHASISWA
+# ==========================================
+
+# Menampilkan menu
+def tampilkan_menu():
+    print("\n=== SISTEM NILAI MAHASISWA ===")
+    print("1. Tambah Data")
+    print("2. Tampilkan Data")
+    print("3. Hapus Data")
+    print("4. Cari Data")
+    print("5. Hitung Rata-rata")
+    print("6. Keluar")
+
+
+# Menambahkan data
+def tambah_data(data):
+    nim = input("Masukkan NIM: ")
+
+    # Validasi NIM tidak boleh duplikat
+    if nim in data:
+        print("NIM sudah terdaftar! Gunakan NIM lain.")
+        return
+
+    try:
+        nilai = float(input("Masukkan nilai: "))
+
+        if nilai < 0 or nilai > 100:
+            print("Nilai harus antara 0 - 100.")
+            return
+
+        data[nim] = nilai
+        print("Data berhasil ditambahkan.")
+
+    except ValueError:
+        print("Nilai harus berupa angka.")
+
+
+# Menampilkan seluruh data
+def tampilkan_data(data):
+    if not data:
+        print("Data kosong.")
+    else:
+        print("\n=== DAFTAR NILAI MAHASASISWA ===")
+        for nim, nilai in data.items():
+            print(f"{nim} : {nilai}")
+
+
+# Menghapus data
+def hapus_data(data):
+    nim = input("Masukkan NIM yang akan dihapus: ")
+
+    if nim in data:
+        del data[nim]
+        print("Data berhasil dihapus.")
+    else:
+        print("NIM tidak ditemukan.")
+
+
+# Mencari data berdasarkan NIM
+def cari_data(data):
+    nim = input("Masukkan NIM yang dicari: ")
+
+    if nim in data:
+        print(f"Data ditemukan")
+        print(f"NIM   : {nim}")
+        print(f"Nilai : {data[nim]}")
+    else:
+        print("NIM tidak ditemukan.")
+
+
+# Menghitung rata-rata nilai
+def hitung_rata_rata(data):
+    if not data:
+        print("Data masih kosong.")
+    else:
+        rata = sum(data.values()) / len(data)
+        print(f"Rata-rata nilai mahasiswa = {rata:.2f}")
+
+
+# Program utama
+def main():
+    data = {}
+
+    while True:
+        tampilkan_menu()
+        pilihan = input("Pilih menu: ")
+
+        if pilihan == "1":
+            tambah_data(data)
+
+        elif pilihan == "2":
+            tampilkan_data(data)
+
+        elif pilihan == "3":
+            hapus_data(data)
+
+        elif pilihan == "4":
+            cari_data(data)
+
+        elif pilihan == "5":
+            hitung_rata_rata(data)
+
+        elif pilihan == "6":
+            print("Program selesai.")
+            break
+
+        else:
+            print("Pilihan tidak valid.")
+
+
+# Menjalankan program
+main()
